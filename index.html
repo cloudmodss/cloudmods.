@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clouds Modding Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Creepster&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-grad-1: #4facfe;
+            --bg-grad-2: #00f2fe;
+            --bg-grad-3: #ffffff;
+            --text-color: white;
+            --card-bg: #ffffff;
+            --card-text: #0072ff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(160deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+            transition: all 0.5s ease;
+        }
+
+        /* CURSED MODE STYLES */
+        body.cursed-mode {
+            background: linear-gradient(160deg, #000000, #430000, #220000) !important;
+            font-family: 'Courier New', monospace; 
+        }
+
+        body.cursed-mode h1 {
+            font-family: 'Creepster', cursive;
+            color: red;
+            text-shadow: 2px 2px 0px #000;
+            letter-spacing: 5px;
+            animation: shake 0.5s infinite;
+        }
+
+        body.cursed-mode .card {
+            background: #1a1a1a;
+            color: #ff0000;
+            border: 1px solid red;
+            transform: rotate(1deg);
+        }
+
+        body.cursed-mode .discord-btn {
+            background: #333;
+            color: red;
+            filter: grayscale(100%);
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Version Badge */
+        .version-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+            color: white;
+        }
+
+        /* Header Section */
+        header {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        p.shoutout {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* Discord Button */
+        .discord-btn {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 20px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            text-decoration: none;
+            width: fit-content;
+        }
+
+        .discord-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Card Container */
+        .card-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        /* The Cards */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px;
+            color: var(--card-text);
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Custom Outlined Audio Button */
+        .audio-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: transparent; /* Transparent center */
+            border: 3px solid white; /* White Outline */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            transition: transform 0.2s;
+        }
+        
+        .audio-fab:active {
+            transform: scale(0.9);
+        }
+
+        .audio-fab span {
+            font-size: 25px;
+            color: white;
+        }
+
+        /* Modals (Popups) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            font-weight: bold;
+        }
+
+        /* Specific Interaction Styles */
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .status-dot {
+            height: 15px;
+            width: 15px;
+            background-color: red;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px red;
+        }
+
+        .action-btn {
+            background: #0072ff;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .action-btn:hover {
+            background: #005bb5;
+        }
+
+        /* SVG for Volume Icon */
+        .vol-svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Version Badge -->
+    <div class="version-badge">v2.1 Blue</div>
+
+    <!-- Header -->
+    <header>
+        <h1 id="mainTitle">Clouds<br>Modding Hub</h1>
+        <p class="shoutout">i don’t know what to put here xd</p>
+    </header>
+
+    <!-- Discord Button -->
+    <a href="#" class="discord-btn">
+        <span>💙</span> Join The Discord!
+    </a>
+
+    <!-- Main Buttons -->
+    <div class="card-container">
+        <!-- APKs Button -->
+        <div class="card" onclick="openApkModal()">
+            <div class="card-icon">📱</div>
+            <div class="card-title">APKs</div>
+        </div>
+
+        <!-- Metadatas Button -->
+        <div class="card" onclick="openMetaModal()">
+            <div class="card-icon">🧠</div>
+            <div class="card-title">Metadatas</div>
+        </div>
+
+        <!-- OBBs Button -->
+        <div class="card" onclick="openObbModal()">
+            <div class="card-icon">📦</div>
+            <div class="card-title">OBBs</div>
+        </div>
+    </div>
+
+    <!-- Custom Outlined Audio Button -->
+    <div class="audio-fab" onclick="toggleAudio()">
+        <!-- SVG Speaker Icon -->
+        <svg id="volIcon" class="vol-svg" viewBox="0 0 24 24">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+    </div>
+
+    <!-- HIDDEN AUDIO PLAYER -->
+    <!-- 
+       IMPORTANT: For this to work, you must convert the YouTube videos to MP3 files.
+       Save them in the same folder as this file and name them exactly:
+       1. montagem_amostra.mp3
+       2. montagem_lunar.mp3
+       3. magical_dude.mp3
+    -->
+    <audio id="bgMusic" preload="auto"></audio>
+
+
+    <!-- MODALS -->
+
+    <!-- APK Modal -->
+    <div class="modal-overlay" id="apkModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModals()">&times;</span>
+            <h2>APK Status</h2>
+            <div class="status-row">
+                Supertag apk <span class="status-dot"></span>
+            </div>
+            <p style="margin-top:10px; font-size: 0.8rem; color: #888;">(Not working)</p>
+        </div>
+    </div>
+
+    <!-- Metadata Modal -->
+    <div class="modal-overlay" id="metaModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModals()">&times;</span>
+            <h2 id="metaText">no metadataz available my man:(</h2>
+            <button class="action-btn" id="giveBtn" onclick="changeMetaText()">too bad give me</button>
+        </div>
+    </div>
+
+    <!-- OBB Modal (Chromebook Logic) -->
+    <div class="modal-overlay" id="obbModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModals()">&times;</span>
+            <h2>yo me work on a chromebook what do u expect from me standalone gtag mods?</h2>
+            <button class="action-btn" onclick="triggerCursedMode()">yes</button>
+        </div>
+    </div>
+
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+
+        // 1. Audio System
+        const musicPlayer = document.getElementById('bgMusic');
+        
+        // Playlist Array
+        // YOU MUST DOWNLOAD THESE SONGS AS MP3s FOR THIS TO WORK
+        // Browsers cannot play raw YouTube links in the background.
+        const playlist = [
+            "montagem_amostra.mp3", // https://m.youtube.com/watch?v=f6lTFY236ho...
+            "montagem_lunar.mp3",   // Montagem Lunar Diamente Meow Synth
+            "magical_dude.mp3"      // Who the f*ck do you think I am
+        ];
+
+        let currentSongIndex = 0;
+        let isPlaying = false;
+
+        function playSong(index) {
+            musicPlayer.src = playlist[index];
+            musicPlayer.play().catch(e => {
+                console.log("Audio waiting for user interaction.");
+            });
+        }
+
+        musicPlayer.addEventListener('ended', () => {
+            currentSongIndex++;
+            if (currentSongIndex >= playlist.length) {
+                currentSongIndex = 0; 
+            }
+            playSong(currentSongIndex);
+        });
+
+        function toggleAudio() {
+            const path = document.querySelector('#volIcon path');
+            if (isPlaying) {
+                musicPlayer.pause();
+                // Change icon to Mute path
+                path.setAttribute('d', 'M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 4.27 3zM12 4L9.91 6.09 12 8.18V4z');
+                isPlaying = false;
+            } else {
+                if (!musicPlayer.src) playSong(0);
+                musicPlayer.play();
+                // Change icon to Volume Up path
+                path.setAttribute('d', 'M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z');
+                isPlaying = true;
+            }
+        }
+
+        // 2. Modal Logic
+        const apkModal = document.getElementById('apkModal');
+        const metaModal = document.getElementById('metaModal');
+        const obbModal = document.getElementById('obbModal');
+
+        function openApkModal() { apkModal.style.display = 'flex'; }
+        
+        function openMetaModal() {
+            document.getElementById('metaText').innerText = "no metadataz available my man:(";
+            document.getElementById('giveBtn').style.display = "inline-block";
+            metaModal.style.display = 'flex';
+        }
+
+        function openObbModal() { obbModal.style.display = 'flex'; }
+
+        function closeModals() {
+            apkModal.style.display = 'none';
+            metaModal.style.display = 'none';
+            obbModal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == apkModal) apkModal.style.display = "none";
+            if (event.target == metaModal) metaModal.style.display = "none";
+            if (event.target == obbModal) obbModal.style.display = "none";
+        }
+
+        // 3. Metadata Interaction
+        function changeMetaText() {
+            document.getElementById('metaText').innerText = "hey not kewl man>:(";
+            document.getElementById('giveBtn').style.display = "none";
+        }
+
+        // 4. CURSED MODE Logic
+        function triggerCursedMode() {
+            // Close the modal
+            obbModal.style.display = 'none';
+
+            // Change Title
+            const title = document.getElementById('mainTitle');
+            title.innerHTML = "CLOUDS<br>MAD HUB";
+
+            // Add Cursed Class to Body
+            document.body.classList.add('cursed-mode');
+
+            // Optional: Scroll to top to see the damage
+            window.scrollTo(0,0);
+        }
+
+    </script>
+</body>
+</html>
